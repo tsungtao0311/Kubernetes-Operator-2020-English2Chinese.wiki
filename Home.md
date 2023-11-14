@@ -78,5 +78,7 @@ Operator是一个运行在POD里的用户自定义控制器，它监控EtcdClust
 之前，你已经通过CRD定义了一种新的resource资源，即‘EtcdCluster’。现在也有了监控EtcdCluster resource资源的Operator，你已经可以声明一个EtcdCluster了。开始吧，需要提供两个必要的etcdcluster spec信息（这部分信息是Operator可以识别的，并作为Operator的必要输入数据）：1）size, etcd集群的Node数量。2）version, etcd数据库软件的版本。  
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/ee24152c-e0f0-4af4-be8d-5af067942b36)
   
+这里自己简单总结一下，Operator实现了对自定义资源的监控管理的Controller控制器，CRD是对CR的声明以及定义CR的API endpoint, CR才是最终要被监控和管理的实际软件系统比如这里的ETCD数据库集合。  由此，我们就可以通过CRD定义的API Endpoint来直接查询获取EtcdCluster的配置和状态了。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/22820f03-3af8-4365-bd5b-9a6dda32107c)  
+  
 TBD
-
