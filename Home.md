@@ -37,5 +37,6 @@ making Operator意味着，需要创建一个CRD（前文说道，CRD用来定�
 ## Example：The etcd Operator  
 ETCD是一个轻量级的Key-Value集群数据库。通常需要有一定经验的管理员去运维管理。需要知道：  
 > * 如何加入一个新节点到集群，如何配置其endpoint，挂接外部存储，配置集群感知
+> * 备份集群数据和配置  
 > * TBD
 # CHAPTER 2 - 
