@@ -10,5 +10,15 @@ K8集群就是由一些叫做Nodes的计算节点构成。一套k8集群部署�
 一般情况下，控制平面的工作机制是，实时的循环检测对比应用的实时状态和其被定义的预期状态，如果状态不一致，K8会自动采取必要的自动操作使其状态符合预期。Operator也是在此功能上的一种对K8的扩展。如下图  
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/b729a6f9-0f88-400c-bdfa-18ec16d83bb7)
   
+## Example: Stateless Web Server  
+我们考虑有如下一套K8集群运行了单副本的stateless Web服务  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/358db69e-1e9d-45f0-ac16-fa6bbcf7535c)
+  
+当我们想扩展其为三副本的时候，K8就会根据三副本的新配置自动进行扩容操作，如下  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/ad7928c0-c0d2-47d6-878d-4c4704a2cc45)
+  
+当我们删掉其中一个副本模拟软件服务故障的时候，K8会自动尝试进行副本替换修复操作  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/ae20830d-5aa8-4e0f-9ef5-b627bd6e71fe)
+  
 
 # CHAPTER 2 - 
