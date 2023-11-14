@@ -47,5 +47,8 @@ Operator需要实现以上管理操作。并时刻监控集群的状态是否和
 基于以上集群，我们手动删掉一个数据库Node，这样会触发Operator进行修复重建动作，一般的k8对这个Failure是不能恢复的，所以我们采用了Operator的方式进行ETCD的维护。Operator会创建新的Etcd节点，并适当进行自动配置，创建Endpoint,并引导集群识别添加这个新Node。  
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/63f65e03-6591-49fc-a46d-1853f6d6bd80)
   
+在Operator操作ETCD数据库期间，ETCD自己的API对外仍然是可用的。要知道，Operator恢复ETCD数据库的node其实是一个比较复杂的维护操作。  
+  
+
+# CHAPTER 2 - Running Operators  
 TBD
-# CHAPTER 2 - 
