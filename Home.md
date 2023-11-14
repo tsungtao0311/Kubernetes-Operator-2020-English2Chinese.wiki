@@ -70,5 +70,6 @@ CRD定义了一个CR实例内部的类型和值。下面看一个“EtecdCluster
 部署CRD的命令 “kubectl create -f etcd-operator-crd.yaml”  
 检查CRD的命令 “kubectl get crd”  
 这个CRD定义了，一个在'etcd.database.coreos.com' group下的，版本为'v1beta2'的，Kind为'EtcdCluster'的CR（用户自定义资源）。  
-
+### Who Am I：Defining an Operator Service Account  
+TBD 
 
