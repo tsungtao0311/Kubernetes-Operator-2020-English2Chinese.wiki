@@ -30,5 +30,7 @@ Operators 以扩展K8控制面和API的方式工作。最简单的，Operator会
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/32e2775b-afd0-4552-8db5-d5b50e80ffce)
   
 ## Kubernetes CRs  
+CR是K8 API的一种扩展机制。CR是由CRD定义的。CRD是CR数据定义的一种Schema。与标准的API不同，CRD扩展的API不会出现在其他未定Operator的集群上。只有加载了CRD的K8集群上才有我们新定义的CR。CR提供了一个Endpoint，可以通过它来读写结构化的数据。管理者可以像管理其他标准resource时候使用的kubectl和其他标准工具去管理自定义的CR。  
+## How Operator Are Made  
 
 # CHAPTER 2 - 
