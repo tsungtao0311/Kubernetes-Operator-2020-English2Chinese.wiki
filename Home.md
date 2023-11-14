@@ -71,5 +71,12 @@ CRD定义了一个CR实例内部的类型和值。下面看一个“EtecdCluster
 检查CRD的命令 “kubectl get crd”  
 这个CRD定义了，一个在'etcd.database.coreos.com' group下的，版本为'v1beta2'的，Kind为'EtcdCluster'的CR（用户自定义资源）。  
 ### Who Am I：Defining an Operator Service Account  
-TBD 
+TBD  
+### Deploying the etcd Operator  
+Operator是一个运行在POD里的用户自定义控制器，它监控EtcdCluster CR。Manifest文件'etcd-operator-deployment.yaml' 列出了Operator Pod的部署配置，包括Operator需要的容器Image。需要注意的是，它并不包括对etcd cluster的定义配置。一旦Operator开始工作，你就可以提交Etcd Cluster的定义给Etcd Operator了。  
+### Declaring an etcd Cluster  
+之前，你已经通过CRD定义了一种新的resource资源，即‘EtcdCluster’。现在也有了监控EtcdCluster resource资源的Operator，你已经可以声明一个EtcdCluster了。开始吧，需要提供两个必要的etcdcluster spec信息（这部分信息是Operator可以识别的，并作为Operator的必要输入数据）：1）size, etcd集群的Node数量。2）version, etcd数据库软件的版本。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/ee24152c-e0f0-4af4-be8d-5af067942b36)
+  
+TBD
 
