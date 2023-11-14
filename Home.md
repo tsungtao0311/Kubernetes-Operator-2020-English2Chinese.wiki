@@ -53,4 +53,6 @@ Operator需要实现以上管理操作。并时刻监控集群的状态是否和
 ***
 
 # CHAPTER 2 - Running Operators  
-TBD
+## Running a Simple Operator  
+TBD  
+### A Common Starting Point
