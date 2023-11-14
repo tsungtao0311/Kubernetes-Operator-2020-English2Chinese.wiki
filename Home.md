@@ -32,5 +32,8 @@ Operators 以扩展K8控制面和API的方式工作。最简单的，Operator会
 ## Kubernetes CRs  
 CR是K8 API的一种扩展机制。CR是由CRD定义的。CRD是CR数据定义的一种Schema。与标准的API不同，CRD扩展的API不会出现在其他未定Operator的集群上。只有加载了CRD的K8集群上才有我们新定义的CR。CR提供了一个Endpoint，可以通过它来读写结构化的数据。管理者可以像管理其他标准resource时候使用的kubectl和其他标准工具去管理自定义的CR。  
 ## How Operator Are Made  
-
+K8对标准的资源resource能够监控其状态，保证状态与预定义状态的一致，如果不一致将采取标准的操作进行一致化。Operator是这种工作模式的一种扩展，针对特殊的应用进行操作管理。Operator是自定义的K8控制面组件，它监控CR的状态，并确保状态一切正常。  
+making Operator意味着，需要创建一个CRD（前文说道，CRD用来定义创建CR的，CR才是管理者或用户需要的基础服务系统，比如数据库等），并编程实现一个监控循环来时刻管理CR的状态。Operator承接一切对应用的管理工作，具体的话，包括扩缩容应用、版本升级、甚至是Node的内核模块的管理等。  
+## Example：The etcd Operator  
+TBD
 # CHAPTER 2 - 
