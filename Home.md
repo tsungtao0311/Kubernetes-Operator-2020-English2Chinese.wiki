@@ -38,5 +38,14 @@ making Operator意味着，需要创建一个CRD（前文说道，CRD用来定�
 ETCD是一个轻量级的Key-Value集群数据库。通常需要有一定经验的管理员去运维管理。需要知道：  
 > * 如何加入一个新节点到集群，如何配置其endpoint，挂接外部存储，配置集群感知
 > * 备份集群数据和配置  
-> * TBD
+> * 升级数据库软件到新版本  
+Operator需要实现以上管理操作。并时刻监控集群的状态是否和预期相一致。  
+## The Case of the Missing Member  
+下面我们举个实际的例子，Operator和ETCD集群POD  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/12b5b1de-83cb-4f32-9596-a59b56ceccc8)
+  
+基于以上集群，我们手动删掉一个数据库Node，这样会触发Operator进行修复重建动作，一般的k8对这个Failure是不能恢复的，所以我们采用了Operator的方式进行ETCD的维护。Operator会创建新的Etcd节点，并适当进行自动配置，创建Endpoint,并引导集群识别添加这个新Node。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/63f65e03-6591-49fc-a46d-1853f6d6bd80)
+  
+TBD
 # CHAPTER 2 - 
