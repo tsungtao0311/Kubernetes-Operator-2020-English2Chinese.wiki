@@ -59,5 +59,16 @@ Operator需要实现以上管理操作。并时刻监控集群的状态是否和
 这里依旧用ETCD作为入门案例，通过这个简单的事例，你将深入了解Operator的原理。部署配置ETCD集群之前有管理员来完成的工作，以及后期的运维和升级，这里都有Operator全权负责。  
 下面将介绍ETCD Operator的部署，之后用其创建ETCD集群，之后再学习通过Operator进行故障恢复和版本升级（再次过程中，ETCD本身是正常对外提供服务的），最终我们将看到Operator是如何自动管理其负责的CR的整个软件系统的生命周期的。  
 ### Fetching the etcd Operator Manifests  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/5480f97b-9fd3-4204-95f1-72e6ee9e9ed6)
+### CRs：Custom API Endpoint  
+一个CRD就是一个YAML Manifest文件。CR就是一个命名的K8 API Endpoint。  
+#### Creating a CRD  
+CRD定义了一个CR实例内部的类型和值。下面看一个“EtecdCluster” CR的实例。由etcdclusters.etcd.database.coreos.com这个CRD来定义的。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/54189539-cdb3-4fc4-bbbe-d791900123d4)
+  
+这个CRD定义了CR的API Endpoint（就是CRD metadata:name部分），以及CR的短名称和Nick-name。  
+部署CRD的命令 “kubectl create -f etcd-operator-crd.yaml”  
+检查CRD的命令 “kubectl get crd”  
+这个CRD定义了，一个在'etcd.database.coreos.com' group下的，版本为'v1beta2'的，Kind为'EtcdCluster'的CR（用户自定义资源）。  
 
 
