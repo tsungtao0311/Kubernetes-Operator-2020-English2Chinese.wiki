@@ -54,8 +54,10 @@ Operator需要实现以上管理操作。并时刻监控集群的状态是否和
 
 # CHAPTER 2 - Running Operators  
 ## Running a Simple Operator  
-TBD  
+如果已经有了可用的K8集群并能够访问，就可以部署Operator了。  
 ### A Common Starting Point  
-#### TBD  
-##### TBD  
-TDB
+这里依旧用ETCD作为入门案例，通过这个简单的事例，你将深入了解Operator的原理。部署配置ETCD集群之前有管理员来完成的工作，以及后期的运维和升级，这里都有Operator全权负责。  
+下面将介绍ETCD Operator的部署，之后用其创建ETCD集群，之后再学习通过Operator进行故障恢复和版本升级（再次过程中，ETCD本身是正常对外提供服务的），最终我们将看到Operator是如何自动管理其负责的CR的整个软件系统的生命周期的。  
+### Fetching the etcd Operator Manifests  
+
+
