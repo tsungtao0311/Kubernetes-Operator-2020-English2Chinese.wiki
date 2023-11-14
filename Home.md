@@ -50,5 +50,7 @@ Operator需要实现以上管理操作。并时刻监控集群的状态是否和
 在Operator操作ETCD数据库期间，ETCD自己的API对外仍然是可用的。要知道，Operator恢复ETCD数据库的node其实是一个比较复杂的维护操作。  
   
 
+***
+
 # CHAPTER 2 - Running Operators  
 TBD
