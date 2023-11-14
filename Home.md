@@ -24,5 +24,11 @@ K8集群就是由一些叫做Nodes的计算节点构成。一套k8集群部署�
 大多数应用都是有状态的。它们有自己的特殊启动方式、组件依赖关系和配置文件等。也需要存储关键信息和数据，也需要时刻维护集群的某种状态一致等。每个应用都有自己的特殊性，很难采用统一的方式来实现有状态服务的自动维护工作，类似无状态那种操作。这也是为什么会出现Operator这种扩展能力的需要的原因。  
 ## Operators Are Software SREs  
 SRE 是一套运行大型系统的模式和方法论。最早起源于Google，实践人员需要采用这些管理思想，通过编写自动化管理工具去实现软件管理的自动化。这样软件开发团队就可以有更多的时间和经历维护软件本身提高软件质量。  
-Operator就像是SRE工程师一样，可以自动的管理你的应用。可以理解为将运维经验编码进程序中。Operator可以管理数据库集群，它知道应用配置的细节，知道如何安装部署数据库集群，在部署之后进行有效的监控管理，能够在故障的时候进行自动的数据备份，故障恢复和升级软件版本。应用管理者可以使用K8的kubectl和其他标准的工具去操作Operator和你管理的应用本身，因为Operator是K8的一种高级扩展。
+Operator就像是SRE工程师一样，可以自动的管理你的应用。可以理解为将运维经验编码进程序中。Operator可以管理数据库集群，它知道应用配置的细节，知道如何安装部署数据库集群，在部署之后进行有效的监控管理，能够在故障的时候进行自动的数据备份，故障恢复和升级软件版本。应用管理者可以使用K8的kubectl和其他标准的工具去操作Operator和你管理的应用本身，因为Operator是K8的一种高级扩展。  
+## How Operators Work  
+Operators 以扩展K8控制面和API的方式工作。最简单的，Operator会向K8 API添加一个Endpoint，这个叫做custom resource(CR),于此同时也会在控制面部署一个组件，用来监控和管理用户自定义的Application，Operator控制面组件会基于Application的状态采取我们编程的指定操作。如图：  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/32e2775b-afd0-4552-8db5-d5b50e80ffce)
+  
+## Kubernetes CRs  
+
 # CHAPTER 2 - 
