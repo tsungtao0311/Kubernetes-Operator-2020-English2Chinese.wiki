@@ -117,3 +117,5 @@ ReplicaSet控制器对POD的操作都是通用的，比如新建或删除，控�
 ## Custom Resources  
 CR扩展了标准的K8 API，它也包含一个或多个定义配置参数，跟默认的资源类似。CR也有结构化数据（可以理解为用kubectl describe出来的那些结构化信息，也可以理解为是一个K-V的配置文件的东西，下面也将对比CR和ConfigMap，之后我们可能有更深刻的理解），API Server同时对外提供Endpoint的API暴露对数据的读写功能，与操作其他默认资源是一样的效果。用户通过编写CR的manifest Yaml文件来创建CR。但是CR Yaml的格式和内部属性参数的定义是由CRD这个Schema来声明的。  
 ### CR or ConfigMap  
+按照上文所述，CR跟ConfigMap似乎有相似之处。但是它们还是有所不同的。  
+ConfigMap更多的是保存应用的配置文件，或某些必要的数据信息，这些信息是应用本身会去读写或写入的，一般以本地文件的形式跟加符合应用的设计和使用习惯，并不会通过API去操作获取，比如应用运行需要的环境变量那些。  
