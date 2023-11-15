@@ -145,4 +145,10 @@ Operator SDK构建在K8的controller-runtime之上，是一套软件库提供了
 Operator SDK是一套用于架构、创建和部署用的工具集。同时，SDK也为Helm Chart和Ansible Playbook提供适配支持。第6章将介绍Adapter部分，在第7章中，我们将学习如何实现用GO和SDK Tool去实现基本的应用管理自定义Operator。  
 ### Installing the Operator SDK Tool  
 Operator SDK主要围绕operator-sdk这个命令行工具来实现，其用来创建Operator。该SDK提供了一个标准的Operator项目开发模板，该模板已经包含了开发基本的K8 API控制器所需要的GO框架代码，以及特定于应用的Handler框架。同时该工具还提供创建Operator并打包进Linux容器的方法，以及支持创建Operator在K8上部署要用到的YAML-format manifest文件的生成。  
-**TBD**
+#### Binary installation  
+从Kubernetes SDK repository下载相应的operator-sdk  
+#### Installing from source  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/ff33c4ab-78d1-4118-8bd8-708a003790e5)
+  
+## Operator Lifecycle Manager  
+Operator是管理应用的，OLM是管理Operator的。OLM本身也是一种operator,它把Operator作为自己运维管理的对象，也是通过API的方式，有自己的自定义resoruce(即被它管理的Operator)以及自定义控制器。也就是说Operator本身也是可以通过标准的K8工具和扩展的API这种方式被管理的。
