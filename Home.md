@@ -90,3 +90,6 @@ Operator是一个运行在POD里的用户自定义控制器，它监控EtcdClust
 通过API如何访问数据库：  
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/79db7630-1a73-4484-9b96-a905062a9955)
   
+### Scaling the etcd Cluster  
+通过编辑更改'etcd-cluster-cr.yaml'里的size参数，就可以对集群size进行Scaling操作。  
+### Failure and Automated Recovery  
