@@ -115,3 +115,5 @@ ReplicaSet控制器对POD的操作都是通用的，比如新建或删除，控�
 但是，Operator是与应用紧密相关的，所以它包含了归其管理的应用CR本身，也包含了相应的应用管理控制器。Operator应该了解具体应用的必要细节信息，比如如何启动，扩缩容、恢复机制等。  
   
 ## Custom Resources  
+CR扩展了标准的K8 API，它也包含一个或多个定义配置参数，跟默认的资源类似。CR也有结构化数据（可以理解为用kubectl describe出来的那些结构化信息，也可以理解为是一个K-V的配置文件的东西，下面也将对比CR和ConfigMap，之后我们可能有更深刻的理解），API Server同时对外提供Endpoint的API暴露对数据的读写功能，与操作其他默认资源是一样的效果。用户通过编写CR的manifest Yaml文件来创建CR。但是CR Yaml的格式和内部属性参数的定义是由CRD这个Schema来声明的。  
+### CR or ConfigMap  
