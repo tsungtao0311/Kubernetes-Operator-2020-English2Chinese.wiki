@@ -139,6 +139,10 @@ Red Hat Operator Framework简化了Operator的创建和发布工作，它提供�
 ## Operator Framework Origins  
 Operator SDK构建在K8的controller-runtime之上，是一套软件库提供了K8 控制器的基本功能，用GO语言编写。Operator Framework除了SDK，还有OLM和Operator metering两个功能。SDK和RH Operator Framework都是开源的。  
 ## Operator Maturity Model  
-
-
-
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/4d0acb5a-c912-4088-9c7f-a2f010051bee)  
+这是我们开发Operator应该遵循的循序渐进的开发方式。  
+## Operator SDK  
+Operator SDK是一套用于架构、创建和部署用的工具集。同时，SDK也为Helm Chart和Ansible Playbook提供适配支持。第6章将介绍Adapter部分，在第7章中，我们将学习如何实现用GO和SDK Tool去实现基本的应用管理自定义Operator。  
+### Installing the Operator SDK Tool  
+Operator SDK主要围绕operator-sdk这个命令行工具来实现，其用来创建Operator。该SDK提供了一个标准的Operator项目开发模板，该模板已经包含了开发基本的K8 API控制器所需要的GO框架代码，以及特定于应用的Handler框架。同时该工具还提供创建Operator并打包进Linux容器的方法，以及支持创建Operator在K8上部署要用到的YAML-format manifest文件的生成。  
+**TBD**
