@@ -167,3 +167,6 @@ Operator metering是一个用于分析Operator使用K8资源情况的系统。�
 一个简单的‘Hello world’应用并不能很好的体现出Operator的作用，但是能帮你较好的理解Operator的能力。所以我们需要一个适当的应用来学习理解Operator。  
 下文我们将引入一个Visitors Site 应用。从而体验如何通过Operator去部署该应用，并且尝试用Operator提供的不同方法去部署（Helm、Ansible、Go），从而体验一下各自的优缺点。  
 ## Application Overview  
+Sample应用‘Visitors Site’的基本功能就是记录访问者的基本信息，在每次刷新时候也同时记录访问者信息和时间戳等，如下是例子  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/b8031b29-2872-43e6-b7a0-f83d7aa5f006)
+  
