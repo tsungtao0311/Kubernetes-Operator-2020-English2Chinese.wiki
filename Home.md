@@ -126,3 +126,15 @@ CR是K8 API 数据库中的一些条目记录，能够被创建、访问、更�
 我们已经了解了标准的ReplicaSet控制器了。编写Operator, 提供管理应用的对外API，你需要首先创建一个控制器实例。这个控制器来监控管理应用的运行状态一致性。每一个Operator可以包含一个或多个自定义控制器来完成必要的管理工作。  
   
 ## Operator Scopes  
+Operator即可以部署在某个Namespace下，也可以是全局部署。  
+### Namespace Scope  
+### Cluster-Scoped Operator  
+## Authorization  
+## Summary  
+Operator是K8的扩展。构建在K8的核心概念之上。这样可以使我们的应用更加兼容我们的底层环境和平台，应用的设计模式也更加合理。甚至Operator也可以实现用来管理平台本身的一些能力。  
+
+***
+# CHARPTER 4 - The Operator Framework  
+
+
+
