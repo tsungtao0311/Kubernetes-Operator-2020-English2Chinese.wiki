@@ -109,3 +109,9 @@ Etcd客户端一般都会通过Etcd API对其进行访问操作和使用。Opera
 Operators扩展了K8的两个重要的概念，1）resources资源，2）controller控制器。K8的API有一个功能机制，即CRD，可以通过它来定义新的resources。  
   
 ## Standard Scaling：The ReplicaSet Resource  
+对于ReplicaSet，有三个基础的配置，一是POD列表，二是副本数量，三是创建新POD需要的模板参数。  
+在K8的控制平面，ReplicaSet控制器，用来管理属于ReplicaSet的所有Pod。ReplicaSet控制器会根据用户请求创建ReplicaSet，并监控其隶属的POD的状态，保证数量的一致。  
+ReplicaSet控制器对POD的操作都是通用的，比如新建或删除，控制器并不知道也不应该知道每个应用的起停具体流程，因为控制器是要求设计为通用的。  
+但是，Operator是与应用紧密相关的，所以它包含了归其管理的应用CR本身，也包含了相应的应用管理控制器。Operator应该了解具体应用的必要细节信息，比如如何启动，扩缩容、恢复机制等。  
+  
+## Custom Resources  
