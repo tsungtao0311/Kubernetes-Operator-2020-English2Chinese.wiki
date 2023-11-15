@@ -135,6 +135,10 @@ Operator是K8的扩展。构建在K8的核心概念之上。这样可以使我�
 
 ***
 # CHARPTER 4 - The Operator Framework  
+Red Hat Operator Framework简化了Operator的创建和发布工作，它提供了一套SDK，简化了很多相关的开发工作。同时它还提供了Operator的部署和管理能力。Operator Lifecycle manager(OLM)是一个Operator，用来安装、管理、升级其他Operator的。Operator Metering是一个度量系统，用于计量Operator使用的系统资源大小。  
+## Operator Framework Origins  
+Operator SDK构建在K8的controller-runtime之上，是一套软件库提供了K8 控制器的基本功能，用GO语言编写。Operator Framework除了SDK，还有OLM和Operator metering两个功能。SDK和RH Operator Framework都是开源的。  
+## Operator Maturity Model  
 
 
 
