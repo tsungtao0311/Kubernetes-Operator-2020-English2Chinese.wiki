@@ -163,3 +163,7 @@ Operator metering是一个用于分析Operator使用K8资源情况的系统。�
 
 ***
 # CHARPTER 5 - Sample Application：Visitors Site  
+一般生产级的应用都比较复杂，尤其是基于容器的产品，应用本身可能有多个组件构成，不同组件的配置和安装都需要独立繁琐的工作流程，也很容易出错。这个场景下Operator就很适合做这类重复且流程化的工作，并能保证操作的正确性。  
+一个简单的‘Hello world’应用并不能很好的体现出Operator的作用，但是能帮你较好的理解Operator的能力。所以我们需要一个适当的应用来学习理解Operator。  
+下文我们将引入一个Visitors Site 应用。从而体验如何通过Operator去部署该应用，并且尝试用Operator提供的不同方法去部署（Helm、Ansible、Go），从而体验一下各自的优缺点。  
+## Application Overview  
