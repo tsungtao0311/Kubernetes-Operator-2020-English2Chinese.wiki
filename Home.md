@@ -81,4 +81,12 @@ Operator是一个运行在POD里的用户自定义控制器，它监控EtcdClust
 这里自己简单总结一下，Operator实现了对自定义资源的监控管理的Controller控制器，CRD是对CR的声明以及定义CR的API endpoint, CR才是最终要被监控和管理的实际软件系统比如这里的ETCD数据库集合。  由此，我们就可以通过CRD定义的API Endpoint来直接查询获取EtcdCluster的配置和状态了。  
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/22820f03-3af8-4365-bd5b-9a6dda32107c)  
   
-TBD
+### Exercising etcd  
+目前ETCD数据库集群已经正常启动运行了。Etecd Operator在etcd的Namespace下创建了DB Service。  
+同时Operator也会自动构建服务名称，方法是在CR定义文件中的etcd 名称后面加上'-client', 监听的端口一般是2379。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/a9d8cf80-f9fc-4232-8573-c39ef6d6e0d4)
+  
+其实Operator还会创建另一个Service，即‘example-etcd-cluster’,这个是给etcd数据库集群成员node来使用的，上文创建的是Etcd数据库对外API服务给Client端来用的。  
+通过API如何访问数据库：  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/79db7630-1a73-4484-9b96-a905062a9955)
+  
