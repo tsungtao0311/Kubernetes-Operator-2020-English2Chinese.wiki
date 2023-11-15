@@ -93,3 +93,5 @@ Operator是一个运行在POD里的用户自定义控制器，它监控EtcdClust
 ### Scaling the etcd Cluster  
 通过编辑更改'etcd-cluster-cr.yaml'里的size参数，就可以对集群size进行Scaling操作。  
 ### Failure and Automated Recovery  
+Operator会像数据库管理员一样去监控集群的状态，发现异常，并自动进行替换异常节点，修复问题。可以理解为Operator是Admin工程经验的编程实现。  
+Operator对有状态应该的管理维护操作类似于K8对无状态服务，表面动作或流程上很相似，但是内部增加了更复杂的操作细节。Operator在对应用的升级扩容等方面也有很大帮助。同时你也应该知道，这些功能并不是与生俱来的，需要在有管理经验的前提下，并进行编程实现，这样才能让Operator真正达到我们想要的效果。  
