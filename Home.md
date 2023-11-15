@@ -106,3 +106,6 @@ Etcd客户端一般都会通过Etcd API对其进行访问操作和使用。Opera
 
 ***
 # CHARPTER 3 - Operators at the Kubernetes Interface  
+Operators扩展了K8的两个重要的概念，1）resources资源，2）controller控制器。K8的API有一个功能机制，即CRD，可以通过它来定义新的resources。  
+  
+## Standard Scaling：The ReplicaSet Resource  
