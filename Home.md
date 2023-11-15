@@ -151,4 +151,15 @@ Operator SDK主要围绕operator-sdk这个命令行工具来实现，其用来�
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/ff33c4ab-78d1-4118-8bd8-708a003790e5)
   
 ## Operator Lifecycle Manager  
-Operator是管理应用的，OLM是管理Operator的。OLM本身也是一种operator,它把Operator作为自己运维管理的对象，也是通过API的方式，有自己的自定义resoruce(即被它管理的Operator)以及自定义控制器。也就是说Operator本身也是可以通过标准的K8工具和扩展的API这种方式被管理的。
+Operator是管理应用的，OLM是管理Operator的。OLM本身也是一种operator,它把Operator作为自己运维管理的对象，也是通过API的方式，有自己的自定义resoruce(即被它管理的Operator)以及自定义控制器。也就是说Operator本身也是可以通过标准的K8工具和扩展的API这种方式被管理的。  
+## Operator Metering  
+Operator metering是一个用于分析Operator使用K8资源情况的系统。比如CPU、memory和其他资源利用等。也可以用来度量应用使用资源的情况。  
+> * Budgeting  
+> * Billing  
+> * Metrics aggregation  
+## Summary  
+本章介绍了Operator framework三个组件。Operator SDK用于构建、开发Operator；OLM用于发布、安装和升级Operator；Operator metering用于对Operator资源使用和performance进行度量。  
+目前已经学习到了Operator-sdk 工具的安装方法，已经了解了构建Operator要用到的主要工具。  
+
+***
+# CHARPTER 5 - Sample Application：Visitors Site  
