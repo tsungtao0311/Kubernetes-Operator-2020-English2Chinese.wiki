@@ -95,3 +95,14 @@ Operator是一个运行在POD里的用户自定义控制器，它监控EtcdClust
 ### Failure and Automated Recovery  
 Operator会像数据库管理员一样去监控集群的状态，发现异常，并自动进行替换异常节点，修复问题。可以理解为Operator是Admin工程经验的编程实现。  
 Operator对有状态应该的管理维护操作类似于K8对无状态服务，表面动作或流程上很相似，但是内部增加了更复杂的操作细节。Operator在对应用的升级扩容等方面也有很大帮助。同时你也应该知道，这些功能并不是与生俱来的，需要在有管理经验的前提下，并进行编程实现，这样才能让Operator真正达到我们想要的效果。  
+### Upgrading etcd Cluster  
+TBD  
+### Cleaning Up  
+TBD  
+## Summary  
+Etcd客户端一般都会通过Etcd API对其进行访问操作和使用。Operator则实现了数据库的管理维护自动化，确保对外提供一个高可靠的数据库服务。  
+一般情况，Operator都会遵循一个基础模式，即在CR中定义应用的预期状态，Operator实现的Controller去保证实际状态与预期状态的一致性。  
+  
+
+***
+# CHARPTER 3 - Operators at the Kubernetes Interface  
