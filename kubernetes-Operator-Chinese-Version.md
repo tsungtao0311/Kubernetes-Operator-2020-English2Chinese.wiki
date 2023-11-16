@@ -264,3 +264,19 @@ SDK命令会为新的Operator创建一个空的项目框架（包括一些必要
 SDK使用Chart中values.yaml中的值去产生CR的某些配置参数  
 SDK创建的CR会出现在‘deploy/crds’中，里面的某些参数值就是来源之前的values.yaml.  
 ### Fleshing Out the CRD  
+生成的CRD不包含特定输入值的详细信息和CR状态值。  
+### Reviewing Operator Permissions  
+生成的deployment文件包含Operator的role文件，该文件是用来链接K8 API用。  
+### Running the Helm Operator  
+Operator一般以容器镜像的方式交付。但在开发和测试的时候，往往简单的把它跑在集群之外进行开发测试等工作。在这种场景下，需要在Operator项目的根路径下，运行所有的命令即可：  
+> 1. 创建一个Watches文件，这个watches.yaml需要链接到一个Helm Chart放置的特殊路径下。比较明智的选择是把这个路径安置在Operator部署的地方。在image创建的过程需要拷贝Chart到必要的路径下。这个watches.yaml在operator运行在集群外的场景下也是需要的。所以需要人工确保Chart能够在那个路径下找到。  
+最简单的方式就是直接拷贝已有的watches.yaml，它位于Operator项目的root下。  
+cp watches.yaml local-watches.yaml  
+在local-watches.yaml中，编辑chart字段，设置为Chart所在的绝对路径。  
+> 2. 使用kubectl 在集群中创建CRD  
+kubectl apply -f deploy/crds/*_crd.yaml  
+> 3. 一旦CRD创建完成，用下面的SDK命令启动Operator  
+operator-sdk up local --watches-file ./local-watches.yaml  
+以上命令会产生一个Operator进程，这个进程跟将其运行在容器中的功能性是一样的。  
+## Ansible Operator  
+
