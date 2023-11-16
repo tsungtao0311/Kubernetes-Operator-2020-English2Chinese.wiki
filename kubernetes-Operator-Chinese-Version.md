@@ -212,3 +212,10 @@ Secret配置文件（提供访问数据库的用户名和密码）
 ***
 
 # CHAPTER 6 - Adapter Operators  
+如果从头开始写Operator是一件复杂的工作。你必须要创建CRD为end user指定接口endpoint API。K8的控制器编写也要符合Operator的特殊工作逻辑，同时也要保证自定义控制器能够对接入K8集群并接受相应的事件通知等。Role和account等信息也是必须的。Operator以容器的方式工作，所以创建对应的Image也是必要的。  
+已有的一些开源项目已经为上文的需求做了一定的前期铺垫和技术支持。比如Helm项目，允许用户通过格式化的文本文件定义应用集群的资源以及将它们用Helm自己的工具进行部署。Ansible也是一个比较流行的工具，可以通过自动化脚本完成重复性很高的部署和配置resource的工作。以上这两个工具都比较流行，但是可能在为应用创建Operator方面还是有所欠缺。  
+Operator SDK采用‘Adapter Operator’的方法解决了以上的问题。通过命令行的方式，SDK会在Operator中自动生成必要的代码去运行Helm或ansible。这也就帮你快速的从自动化脚本运维的角度迁移到Operator的工作模式上，避免了很多重复性的开发工作。优点如下：  
+> * 通过CRD提供统一的接口，不论底层是Helm、Ansible还是GO  
+> * 允许Helm和ansible去利用OLM提供的Operator部署和运维的优势  
+> * 支持在Operator仓库中托管这些解决方案  
+本章将学习使用SDK去构建和测试Adapter operator去管理之前介绍的Web应用  
