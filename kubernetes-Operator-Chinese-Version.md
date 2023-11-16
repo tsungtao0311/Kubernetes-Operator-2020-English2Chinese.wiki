@@ -190,4 +190,25 @@ Secret配置文件（提供访问数据库的用户名和密码）
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/d4a4e6ce-9349-4855-b3a8-bf8ca3083e3f)
   
 ## Backend  
-TBD
+与数据库部署方式一直，Backend也需要一个deployment和一个SVC，配置如下  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/ace97e18-5ccd-4a63-8934-6c84fedde2d8)
+  
+采用容器的方式部署好处，在之后的扩缩容阶段，Operator可以很容易的去自动化实现管理。  
+下面是Backend SVC的配置  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/d81eaedc-31b8-47c2-8535-b6308012b90f)
+  
+## Frontend  
+下面是创建前端的配置文件  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/f2a84339-4502-4843-b8b4-5e2512b5c1c2)
+  
+下面是其SVC的配置  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/106c37dc-6440-4de9-9951-bf036c126569)
+  
+## Deploying the Manifest  
+## Accessing the Visitors Site  
+## Cleaning Up  
+## Summary  
+以上内容涉及K8的操作，这里不做详细翻译。  
+***
+
+# CHAPTER 6 - Adapter Operators  
