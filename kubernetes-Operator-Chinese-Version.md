@@ -219,3 +219,20 @@ Operator SDK采用‘Adapter Operator’的方法解决了以上的问题。通�
 > * 允许Helm和ansible去利用OLM提供的Operator部署和运维的优势  
 > * 支持在Operator仓库中托管这些解决方案  
 本章将学习使用SDK去构建和测试Adapter operator去管理之前介绍的Web应用  
+  
+**Custom Resource Definitions**  
+CRD允许你创建跟应用程序相关的特定resource资源。使用标准的K8 API就能与这些资源进行交互从而去部署和配置应用。  
+CRD是用来描述什么是CR的定义声明文件。尤其，CRD还定义了允许配置的参数值以及期望的输出是怎样的。  
+在之后的案例中，但一个新的Operator project被SDK创建时，一个CRD同时也会被自动创建。在project创建过程中，SDK要求用户输入一些必要的CRD信息。  
+> * CRD中要给出CR的类型的值，字段是Kind，对应的值就是将来创建CR时候需要给的具体名称。  
+> * CRD中要给出api-version的值，这个值包含了CRD的group和Version，这个值在之后创建CR的时候也会用到。  
+>   回想之前etcd案例时候见过的‘--api-version=etcd.database.coreos.com/v1beta2’  
+以上提到的kind和api-version在之后创建CR的时候都会用到。  
+## Helm Operator  
+Helm是熟知的K8包管理器。使用它可以让部署多组件应用更加简单，但是当需要同时部署多个应用的时候，人工操作还是比较耗时费力的，这时就需要用到Operator。  
+Helm Chart中封装了构成应用需要用到的所有resource资源，比如Deployment和SVC等。Chart支持配置变量，因此你可以通过外部参数变量定制化应用，而不需要修改Chart本身。这些配置变量统一在‘values.yaml’的文件中。Helm Operator可以通过不同的values.yaml配置，部署不同的配置的应用。  
+当带着参数‘--type=helm’运行Operator SDK时，SDK会自动为Helm Operator创建controller控制器。你需要提供Helm Chart就可以，之后Helm Operator会监控新CR，一旦有CR被创建，Helm Operator将从CR的预设参数值产生Helm Values.yaml文件。之后Operator会根据Values.yaml的配置去创建应用本身。  
+SDK提供了两种方案去构建基于Helm的Operator：  
+> * 在Project创建过程去在Operator Project代码中去构建一个空的Helm Chart框架  
+> * 在Operator创建时，指定一个已经存在的Chart，创建过程将使用它来产生Operator  
+### Building the Operator  
