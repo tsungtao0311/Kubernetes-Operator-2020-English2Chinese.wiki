@@ -251,3 +251,13 @@ SDK命令会为新的Operator创建一个空的项目框架（包括一些必要
 > 这个文件主要是做映射，将CR和Helm Chart进行mapping映射  
 到此为止，实现Chart的基础环境已经准备好了。  
 #### Use an existing chart  
+使用已有的CHart去创建Operator与之前的很类似，除了用‘--type=helm’参数外，还有其他一些参数：  
+**--helm-chart**  
+> 告诉SDK在创建Operator时候采用已有的Chart  
+**--helm-chart-repo**  
+> 配置一个Chart远程仓库地址  
+**helm-chart-version**  
+> 告诉SDK去获取chart的哪个版本  
+下面将介绍如何通过已有的chart构建并初始化Operator，采用之前Web的例子：  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/50afcc5a-e86c-4531-8b34-4dd2b974df0c)
+  
