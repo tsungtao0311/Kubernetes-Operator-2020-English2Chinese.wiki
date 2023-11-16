@@ -172,3 +172,22 @@ Sample应用‘Visitors Site’的基本功能就是记录访问者的基本信�
   
 这个Sample本身很简单，有传统的三层架构，Web前端、API接口层和后端数据库（MySQL）。每个功能组件都运行在一个独立的容器中。数据库数据也并不会落盘。是个简单的例子，主要是看一下它的部署和组件容器间的交互。  
 ## Installation with Manifests  
+每个Web组件都需要两个K8的resource资源  
+> * Deployment  
+>   包含创建容器的必要信息，如Image，端口，特殊配置参数等  
+> * Service  
+>   即K8原生SVC的概念，在后端业务前做负载均衡的  
+最后一个是，需要一个resource用来保存数据的授权认证信息的，通过它来启动初始化数据库，以及之后的数据访问。  
+此外，有些配置信息是需要在组件间共享一致的，比如前端需要知道后端数据库的访问Name，连接地址等，才能确保前后端能够互通，相互协作。  
+## Deploying MySQL  
+Secret配置文件（提供访问数据库的用户名和密码）  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/a0cef4ef-16dc-44f7-a875-2c11df4bccd5)
+  
+下面是部署数据库deployment的Manifest文件例子  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/c5276de1-73d9-4933-a504-b5f8334d091a)
+  
+以上文件会创建数据的容器，完成数据的部署工作。但是我们仍然啊需要前端的ingress来访问数据库，所以还需要SVC，下面是SVC的配置Manifest Yaml。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/d4a4e6ce-9349-4855-b3a8-bf8ca3083e3f)
+  
+## Backend  
+TBD
