@@ -236,3 +236,18 @@ SDK提供了两种方案去构建基于Helm的Operator：
 > * 在Project创建过程去在Operator Project代码中去构建一个空的Helm Chart框架  
 > * 在Operator创建时，指定一个已经存在的Chart，创建过程将使用它来产生Operator  
 ### Building the Operator  
+SDK命令会为新的Operator创建一个空的项目框架（包括一些必要的文件），这些文件包含了所有创建controller控制的必要代码部分，同时产生的controll控制器会使用提供的Helm Chart去请求CR。  
+#### Creating a new chart  
+为一个新的Helm Chart去创建一个Operator框架，要使用‘--type=helm’参数。下面的例子为之前的Web应用，创建了一个基础的Helm Operator  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/988d4491-4176-4c7c-8566-07f57a506bf6)
+  
+这条命令用于创建Operator，前面的参数是Operator的名字，后面的参数是用来产生CRD的参数值，这些值在之后创建CR Manifest的时候也要用到。  
+这条命令创建了Operator同名的文件夹路径，路径下包含了必要的Operator代码文件等  
+**deploy**  
+> 这个路径包含了用于部署Operator的所有必要文件，比如Operator deployment文件、RBAC文件，还包含了自动创建的那个CRD文件。  
+**helm-charts**  
+> 这个路径下包含了Helm Chart的框架文件。这些文件的大体上跟用Helm CLI创建的框架文件类似，同时也包含了Values.yaml这个文件。这个路径下的Chart都是未来Helm Operator需要运维管理的CR的软件包文件。  
+**watches.yaml**  
+> 这个文件主要是做映射，将CR和Helm Chart进行mapping映射  
+到此为止，实现Chart的基础环境已经准备好了。  
+#### Use an existing chart  
