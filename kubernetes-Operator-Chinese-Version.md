@@ -231,7 +231,7 @@ CRD是用来描述什么是CR的定义声明文件。尤其，CRD还定义了允
 ## Helm Operator  
 Helm是熟知的K8包管理器。使用它可以让部署多组件应用更加简单，但是当需要同时部署多个应用的时候，人工操作还是比较耗时费力的，这时就需要用到Operator。  
 Helm Chart中封装了构成应用需要用到的所有resource资源，比如Deployment和SVC等。Chart支持配置变量，因此你可以通过外部参数变量定制化应用，而不需要修改Chart本身。这些配置变量统一在‘values.yaml’的文件中。Helm Operator可以通过不同的values.yaml配置，部署不同的配置的应用。  
-当带着参数‘--type=helm’运行Operator SDK时，SDK会自动为Helm Operator创建controller控制器。你需要提供Helm Chart就可以，之后Helm Operator会监控新CR，一旦有CR被创建，Helm Operator将从CR的预设参数值产生Helm Values.yaml文件。之后Operator会根据Values.yaml的配置去创建应用本身。  
+当带着参数‘--type=helm’运行Operator SDK时，SDK会自动为Helm Operator创建controller控制器。你需要提供Helm Chart就可以，之后Helm Operator会监控新CR，一旦有CR被创建，Helm Operator将从CR的预设参数值(比如已经存在的Helm Chart包中的Values.yaml)产生Operator自己要用的Helm Values.yaml文件（在SDK创建框架的某个特定路径下）。之后Operator会根据Values.yaml的配置去创建应用本身。  
 SDK提供了两种方案去构建基于Helm的Operator：  
 > * 在Project创建过程去在Operator Project代码中去构建一个空的Helm Chart框架  
 > * 在Operator创建时，指定一个已经存在的Chart，创建过程将使用它来产生Operator  
@@ -261,3 +261,5 @@ SDK命令会为新的Operator创建一个空的项目框架（包括一些必要
 下面将介绍如何通过已有的chart构建并初始化Operator，采用之前Web的例子：  
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/50afcc5a-e86c-4531-8b34-4dd2b974df0c)
   
+SDK使用Chart中values.yaml中的值去产生CR的某些配置参数  
+SDK创建的CR会出现在‘deploy/crds’中，里面的某些参数值就是来源之前的values.yaml.  
