@@ -263,3 +263,4 @@ SDK命令会为新的Operator创建一个空的项目框架（包括一些必要
   
 SDK使用Chart中values.yaml中的值去产生CR的某些配置参数  
 SDK创建的CR会出现在‘deploy/crds’中，里面的某些参数值就是来源之前的values.yaml.  
+### Fleshing Out the CRD  
