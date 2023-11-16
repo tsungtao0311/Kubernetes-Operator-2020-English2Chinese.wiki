@@ -170,3 +170,5 @@ Operator metering是一个用于分析Operator使用K8资源情况的系统。�
 Sample应用‘Visitors Site’的基本功能就是记录访问者的基本信息，在每次刷新时候也同时记录访问者信息和时间戳等，如下是例子  
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/b8031b29-2872-43e6-b7a0-f83d7aa5f006)
   
+这个Sample本身很简单，有传统的三层架构，Web前端、API接口层和后端数据库（MySQL）。每个功能组件都运行在一个独立的容器中。数据库数据也并不会落盘。是个简单的例子，主要是看一下它的部署和组件容器间的交互。  
+## Installation with Manifests  
