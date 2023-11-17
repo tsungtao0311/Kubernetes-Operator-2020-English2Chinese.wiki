@@ -396,4 +396,8 @@ VisitorsApp CR会用到下面的资源状态值：BackendImage、FrontendImage
 ## Operator Permissions  
 TBD  
 ## Controller控制器  
-TBD  
+CRD以及关联的types文件定义了内联的API，通过该API用户可以与其交互。在Operator POD中，我们需要一个controller控制器去监控空CR的状态变化。  
+与添加CRD类似，需要使用SDK去创建controller控制器的框架代码。如下：  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/0d25e830-895f-4b94-9024-8b5d1755f98e)
+  
+就像自动创建CRD一样，这个命令也将产生很多文件。其中Controller控制器的文件，是需要我们关注和编辑的文件，其他不用人为修改。  
