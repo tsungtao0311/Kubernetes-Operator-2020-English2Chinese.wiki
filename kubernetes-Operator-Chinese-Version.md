@@ -361,3 +361,8 @@ which the Operator pod is deployed)
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/d86ed550-f47e-4ab0-a7a1-2fb865bf9872)
   
 ## Custom Resource Definitions  
+你可以用SDK的‘add api’命令为Operator添加一个新的CRD。这个命令需要在operator项目的root路径下执行，下面我们为web应用手动创建一个CRD  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/1290249e-b70a-43b9-b01c-cbb825d56f28)
+  
+这条命令会生成很多文件。  
+_deploy/crds/example_v1_visitorapp-cr.yaml_  
