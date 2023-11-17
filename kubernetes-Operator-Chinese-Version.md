@@ -279,4 +279,56 @@ kubectl apply -f deploy/crds/*_crd.yaml
 operator-sdk up local --watches-file ./local-watches.yaml  
 以上命令会产生一个Operator进程，这个进程跟将其运行在容器中的功能性是一样的。  
 ## Ansible Operator  
+Ansible是一个大家熟悉的用于部署和配置工作的常用自动化工具。类似Helm Chart，Ansible通过playbook定义脚本功能。可重用的Roles，扩展了Ansible的客户定制化功能方面的能力。  
+一个很有用的ansible roles就是K8S，它提供了跟K8集群交互的能力。通过它，我们可以编写playbook用于在K8上部署应用以及一些必要的K8 resource资源。  
+Operator SDK提供了一种构建Operator的方法，创建的Operator可以在CR资源有Change的时候自动执行一些Ansible Playbook。至此过程中，SDK也会自动创建Controller控制器部分，但是需要用户自己创建Playbooks。  
+### Building the Operator  
+类似Helm-operator,SDK 会自动创建项目框架。但运行‘--type=ansible’的时候，项目框架中会包含Ansible role的空模板。role的名字源于CR的type name。  
+下面案例给出管理Web CR的Ansible Operator的创建过程：  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/dacfaf50-6a01-4971-aefd-76d99b9239ea)
+  
+这个命令会产生类似helm-operator的项目文件夹结构。SDK创建了一个deploy目录，包含了CRD和dpeloyment模板的一些文件。  
+也有一些不同：  
+**watches.yaml**  
+> * 与helm-operator 部分相同，它用于映射CR type到本地的一个特定的文件（之前是Helm-chart）。在Ansible Operator，它支持两类文件  
+> > * 如果这个文件包含role定义，那么值必须指向ansible role 所在的路径  
+> > * 如果playbook被指定，它必须指向palybook 文件所在路径  
+> * 默认情况下，SDK会默认指向它在创建项目框架时自动生成的role路径  
+**roles**  
+> * 这个路径需要包含所有需要被operator 调用的role文件。SDK会在项目创建时自动为新的role创建基础模板。  
+> * 如果Operator会管理多个CR，那么这个路径下将会产生多套Role目录。不同CR跟不同的Role文件的映射关系，依然是由上文提到的watches.yaml来维护记录。  
+之后的工作就是自己需要编写相应的管理脚本Ansible role文件了。通过下面方法，可以看一下Web operator 的sample role  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/851554b0-63fe-44bc-9dad-a13e9dc9e60e)
+  
+我们可以直接用上面的sample role文件覆盖掉SDK自动生成的role文件。  
+需要知道的是，在Helm Operator中，那个配置参数文件的值来自CR的spec section,由spec部分Operator会生成values.yaml文件。在ansible中，这些值也会定义在CR的配置文件中定义，但是注意的是，K8的参数格式是‘ServiceAccount’需要被Operator自动转成Ansible参数的格式‘service_account’。  
+### Fleshing Out the CRD  
+类似Helm Operator，你可以扩展自动生成的CRD部分，去自定义你自己的CR。  
+### Reviewing Operator Permissions  
+Ansible Operator也要包含一些创建的role, 用于之后访问K8 API时用。  
+### Running the Ansible Operator  
+在开发和测试ansible operator时候，我们同样可以运行它在K8集群之外，省去了构建和保存容器镜像等相关工作。  
+在此之前，我们需要完成：  
+* 安装ansible  
+* 安装必要的依赖包，‘ansible runner’,'ansible runner http event emitter'  
+* 编辑SDK创建的watches.yaml，关联到特定的ansible role文件路径。  
+* 用kubectl apply -f deploy/crds/*-crd.yaml创建CRDs  
+* 当CRD部署完成，运行下面命令:  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/ac34c2e4-bf51-4609-985a-5249f1826e97)
+  
+这条命令会启动Ansible Operator进行工作。  
+## Testing an Operator  
+部署一个CR，K8在CR有不一致时候会自动通知CR的operator,Operator会自动执行helm chart或ansible roles。SDK产生一个Sample CR的模板在'deploy/crds'路径下，或者你可以自己创建。测试大概步骤：  
+* 编辑CR模板的spec字段，该部分Operator会依次来产生values.yaml。  
+* 创建resource资源（在Operator的项目Root目录），使用以下命令：kubectl apply -f deploy/crds/*_cr.yaml  
+* 因为上文已经运行了operator-sdk up命令，Operator已经开始工作，这里是部署Operator管理的CR，一旦CR都起来了，我们的测试就完成了。说明Operator接受了部署CR的命令，按照Operator的内部逻辑初始化并部署了自定义的CR。就说明我们编写的Operator是OK的。  
+* 之后验证我们的CR（Web Visitor）是不是好用  
+* 删除部署的CR，完成测试收尾工作  
+## Summary  
+TBD  
 
+***
+# CHAPTER 7 - Operators in Go with the Operator SDK  
+TBD
+
+ 
