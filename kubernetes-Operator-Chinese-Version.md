@@ -329,6 +329,15 @@ TBD
 
 ***
 # CHAPTER 7 - Operators in Go with the Operator SDK  
-TBD
+采用Helm或Ansible能够快速有效的构建起Operator的基本功能，但是限制也很多。如果需要更加灵活的方式，Operator SDK提供使用Go编程的方法。  
+采用GO的方式，是要比用之前的方法复杂一些的，我们归纳一些需要的步骤：  
+* 创建必要的编码Code，这部分代码在K8中能让Opeartor的Controll控制器运行起来  
+* 创建一个或多个CRD（根据应用的实际需求），能够提供对外的API，外部的User用户能够访问应用。  
+* 为对应的CRD创建Controller控制器，去执行对应resource资源的管理工作  
+* 把Operator打包进Image，创建对应的RBAC等文件  
+你可以完全自己实现以上代码文件，但是Operator SDK会提供一定的帮助，能够自动创建必要的框架代码，让你有更多的精力编写核心的功能代码部分。  
+本章将使用Operator SDK去构建项目框架，用GO实现Operator。  
+## Initializing the Operator  
+因为Operator要用GO编写，所以项目框架也是GO的。要注意的是，Operator代码必须位于你自己的‘$GOPATH’。
 
  
