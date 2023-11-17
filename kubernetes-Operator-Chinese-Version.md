@@ -338,6 +338,12 @@ TBD
 你可以完全自己实现以上代码文件，但是Operator SDK会提供一定的帮助，能够自动创建必要的框架代码，让你有更多的精力编写核心的功能代码部分。  
 本章将使用Operator SDK去构建项目框架，用GO实现Operator。  
 ## Initializing the Operator  
-因为Operator要用GO编写，所以项目框架也是GO的。要注意的是，Operator代码必须位于你自己的‘$GOPATH’。
+因为Operator要用GO编写，所以项目框架也是GO的。要注意的是，Operator代码必须位于你自己的‘$GOPATH’。  
+SDK命令会为Operator创建必要的基础框架文件，如果命令参数没有指定特定的Operator类型（Helm/Ansible），命令将创建Go版本的Operator项目。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/b87d5bbe-c3e9-4ee7-8ece-56c62a5d0a90)
+  
+SDK会自动创建名为“$OPERATOR_NAME”的路径。自动创建流程会产生Operator能够用到数百个文件。大多数文件是不需要编辑的。下文将介绍如何创建满足定制化需求的必要文件。  
+## Operator Scope  
+首先需要你考虑的就是Operator的Scope：是运行在某个namespace下，还是Cluster全局部署。默认是在Namespace下：  
 
- 
+
