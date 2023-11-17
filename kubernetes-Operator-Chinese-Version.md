@@ -391,3 +391,9 @@ VisitorsApp CR会用到下面的资源状态值：BackendImage、FrontendImage
 如果修改了*_types.go文件，不要忘记做更新，通过SDK generate命令来实现：  
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/7f93fc2e-bfa1-4f83-bb2c-5108401de570)
   
+## The CRD Manifest  
+一些附加的类型文件对Operator内部代码可能是有用的，但是对应User来说对创建resource资源可能帮助不大。  
+## Operator Permissions  
+TBD  
+## Controller控制器  
+TBD  
