@@ -359,3 +359,5 @@ which the Operator pod is deployed)
 * 在CRD的spec下，修改Scope为Cluster，自带的默认值为Namespaced  
 * CRD中的_types.go文件，需要添加tag // +genclient:nonNamespaced，在CR结构体之上。用来确保在之后调用Operator SDK是新的值会被使用，不被reset回默认值。  
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/d86ed550-f47e-4ab0-a7a1-2fb865bf9872)
+  
+## Custom Resource Definitions  
