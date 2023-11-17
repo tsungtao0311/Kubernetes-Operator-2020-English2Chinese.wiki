@@ -345,5 +345,17 @@ SDK命令会为Operator创建必要的基础框架文件，如果命令参数没
 SDK会自动创建名为“$OPERATOR_NAME”的路径。自动创建流程会产生Operator能够用到数百个文件。大多数文件是不需要编辑的。下文将介绍如何创建满足定制化需求的必要文件。  
 ## Operator Scope  
 首先需要你考虑的就是Operator的Scope：是运行在某个namespace下，还是Cluster全局部署。默认是在Namespace下：  
-
-
+通过修改SDK-generated Operator是可以把Namespace改到Cluster Scope。如何修改如下：  
+**deploy/operator.yaml**  
+> * 修改‘WATCH_NAMESPACE’变量为‘ ’
+**deploy/role.yaml**  
+> * 修改kind,从Role改为ClusterRole  
+**deploy/role_binding.yaml**  
+> * 修改kind，从RoleBinding到ClusterRoleBinding  
+> * 在roleRef下，把Kind改为ClusterRole  
+> * 在subjects下，添加namespace键，值为Operator POD要部署的namespace(原文add the key namespace with the value being the namespace in
+which the Operator pod is deployed)  
+此外，还需要修改自动生成的CRD，指定为cluster-scope:,方法如下：  
+* 在CRD的spec下，修改Scope为Cluster，自带的默认值为Namespaced  
+* CRD中的_types.go文件，需要添加tag // +genclient:nonNamespaced，在CR结构体之上。用来确保在之后调用Operator SDK是新的值会被使用，不被reset回默认值。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/d86ed550-f47e-4ab0-a7a1-2fb865bf9872)
