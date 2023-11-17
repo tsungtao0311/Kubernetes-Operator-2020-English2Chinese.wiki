@@ -366,3 +366,28 @@ which the Operator pod is deployed)
   
 这条命令会生成很多文件。  
 _deploy/crds/example_v1_visitorapp-cr.yaml_  
+> 这是一个自定义类型的自动创建的CR模板，里面已经准备好了，api-version、Kind、resource name这些属性的值，我们需要做的就是填充其他必要的信息即可。  
+_deploy/crds/example_v1_visitorsapp_crd.yaml_  
+> 这个是CRD的一个自动生成的模板文件，里面也已经有了基础信息，需要你添加自定义的属性在里面就行。  
+_pkg/apis/example/v1/visitorsapp_type.go_  
+> 这个文件已经包含了基础的一些对象结构体，这些结构体能够被之后的自定义开发提供帮助。这个文件与众不同，它需要我们近些自定义编辑。  
+SDK ‘add api’命令会自动帮我们创建适当的开发框架和文件，其中也包含了必要的基础代码部分，但是依旧需要我们给resource设置一些配置参数，添加CR状态的描述信息，添加必要的属性值到CRD的模板文件中以及上文提到的Go object文件中。下面将详细介绍  
+### Defining the Go Types  
+在*_types.go文件中（这里指的是visitorsapp_types.go），有两个结构体需要被指定：  
+> * spec对象（这里指VisitorsAppSepc），必须要包含所有必要的resource资源配置属性值。每个配置值都由以下构成：  
+> > * 变量的名字  
+> > * 变量的GO类型  
+> > * Field的名字（之后在CR中要用到的名字）  
+> * status 对象（这里指VisitorsAppStatus），必须包含所有可能的值，之后Operator用来标注CR的状态时使用。  
+> > * 变量的名字  
+> > * 变量的GO类型  
+> > * Field的名字，之后会被CR定义时使用到  
+比如Visitors Site案例会用到的一些变量值（在VisitorsAPP CR中）：Size、Title  
+VisitorsApp CR会用到下面的资源状态值：BackendImage、FrontendImage  
+下面是visitorsapp_types.go文件的截取内容：  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/41a7405c-6074-4b7d-b369-187515ae70ee)
+  
+此外，visitorsapp_types.go文件并不需要修改其他的内容。  
+如果修改了*_types.go文件，不要忘记做更新，通过SDK generate命令来实现：  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/7f93fc2e-bfa1-4f83-bb2c-5108401de570)
+  
