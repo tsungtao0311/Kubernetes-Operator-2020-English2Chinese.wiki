@@ -413,4 +413,18 @@ controller控制器的作用是保证resource的状态与预定义的期望状�
 * 在constructor中的Type的值，表明了K8监控的子资源的type。每个字资源类型都需要独立的watch  
 * 每个字资源类型的watch的OwnerType都要被设置为主资源的type，目的是限定watch和触发K8一致性时间在主资源上发生。如果不这样，K8触发的一致性事件将在所有的SVC和Deployment的控制器上发生，不论它是不是属于这个Operator的。  
 ### The Reconcile Function  
+Operator主要的功能逻辑体现在reconcile循环上。该循环主要保证被控对象的状态与预期的一致性。  
+reconcile function返回两个对象：‘ReconcileResult’和error。reconcile的循环是否continue，取决于这个reconcile function的返回值状态。  
+返回 reconcile.Result{}, nil  
+> reconcile进程在无error的情况下完成，不再进行下一轮的循环  
+返回 reconcile.Result{}, err  
+> reconcile因为error失败了，k8会再次尝试执行循环  
+返回 reconcile.Result{Requeue:true}, nil  
+> reconcile无error, 但是按照参数要求，应该再次被执行循环  
+返回 reconcile.Result{RequeueAfter: time.Second*5}, nil  
+> 无Error，但是还要等待特定的时间后执行循环。这个功能比较有用，如果是多步骤串行的情况下，每个步骤需要按序完成，必须等待上一个步骤结束才能执行下一个步骤。比如，后端需要一个Ready的数据库，但是数据并没有启动完成，那么后端程序需要等待数据库的ready状态，如果DB启动完成，那么reconcile function就不需要进行之后的轮询操作了。  
+## Operator Writing Tips  
+由于应用管理的多样性和复杂性，实现一个大而全的Operator是很困难的，因此在之后我们仅仅学习构建一个相对通用的实现方案。  
+由于基于Go的Operator很依赖Go K8的一些库函数，因此查看相关文档是非常必要的（https://godoc.org/k8s.io/api）。尤其，'core/v1'和'apps/v1'两个模块是要经常被用到的。  
+### Retrieving the Resource  
 TBD 
