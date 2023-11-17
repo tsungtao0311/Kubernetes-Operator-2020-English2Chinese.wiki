@@ -401,3 +401,16 @@ CRD以及关联的types文件定义了内联的API，通过该API用户可以与
 ![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/0d25e830-895f-4b94-9024-8b5d1755f98e)
   
 就像自动创建CRD一样，这个命令也将产生很多文件。其中Controller控制器的文件，是需要我们关注和编辑的文件，其他不用人为修改。  
+controller控制器的作用是保证resource的状态与预定义的期望状态一致。在Controller保证一致性的逻辑上，其还需要添加更多的监控机制。监控意味着，一旦被控对象出现了异常变动，K8需要能够通知到Controller。在Crontroller的Reconcile函数中实现了大量的Operator控制逻辑，add函数创建了watches用来触发一致性事件的产生。SDK在创建的Controller控制器中添加了两个这样的watches。  
+第一个watch是对主要resource
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/5a846a88-e27b-4bb5-a806-c281e025cf6e)
+资源改变的监听，这个watch会在创建Controller控制器时被用到。大多数情况下，这部分不用修改，如下所示：  
+  
+第二个watch,更准确的说，是一些列的watch,用来监听任何一个子资源的变化。比如，创建一个VisitorsApp主资源，同时也会附带创建很多deployemnt、SVC这些依赖的子资源。Controller控制器会创建很多Watch来监听这些子资源的状态变化。比如下面这个例子创建了两个watch,一个用于Deployment,一个为了SVC   
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/479c4284-f3da-4fee-830b-0d9dddb4ec61)
+  
+上面的例子中有两个地方很有意思  
+* 在constructor中的Type的值，表明了K8监控的子资源的type。每个字资源类型都需要独立的watch  
+* 每个字资源类型的watch的OwnerType都要被设置为主资源的type，目的是限定watch和触发K8一致性时间在主资源上发生。如果不这样，K8触发的一致性事件将在所有的SVC和Deployment的控制器上发生，不论它是不是属于这个Operator的。  
+### The Reconcile Function  
+TBD 
