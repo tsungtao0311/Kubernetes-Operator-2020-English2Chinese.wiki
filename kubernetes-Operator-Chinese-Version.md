@@ -427,4 +427,36 @@ reconcile function返回两个对象：‘ReconcileResult’和error。reconcile
 由于应用管理的多样性和复杂性，实现一个大而全的Operator是很困难的，因此在之后我们仅仅学习构建一个相对通用的实现方案。  
 由于基于Go的Operator很依赖Go K8的一些库函数，因此查看相关文档是非常必要的（https://godoc.org/k8s.io/api）。尤其，'core/v1'和'apps/v1'两个模块是要经常被用到的。  
 ### Retrieving the Resource  
-TBD 
+Reconcile function首先执行的操作是获取触发reconcile请求的主resource资源。Operator SDK自动产生的代码部分如下  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/75bb8a13-eefa-4919-9e1e-d940e0ccc655)
+  
+被获取的实例有两个主要的部分：1）从resource Spec部分获取配置信息。2）通过Status Field设置resource资源当前状态，并传递给K8。  
+除了Get函数，客户端还提供了更新resource资源值的函数。当更新一个resource状态字段的时候，你可以使用该函数去持久化这个resource状态的改变，并保存到K8。如下  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/977a6843-36a4-43f9-8395-34ac10f95636)
+  
+### Child Resource Creation  
+在实现Operator功能中，首先一个比较通用的功能是部署必要的resource资源，能让应用运行起来。很重要的是，所有的操作都要有条理性和一致性，通过调用reconcile函数，保证resource资源创建的不会出现重复。  
+一般情况下，Child resource子资源会包含deployment和SVC，但不仅限于此。要监控这些资源是否已经存在，如果不存在就要自动去创建它们。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/8512cf1c-8a4c-4a8c-8a32-722d4eeb2e04)
+  
+Operator通过client客户端去请求必要的K8对象的创建来实现resource的创建工作。看一下K8 Go Client API学习一下如何初始化每个resource类型的方法。'core/v1','apps/v1'会对你有很大的帮助。  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/feb8f590-a8f4-4144-baf4-5801b787a9fd)
+  
+再次提醒，去参考API文档如何使用Go object 模块。  
+不论子资源的类型何如，用下面Client去创建  
+![image](https://github.com/tsungtao0311/Kubernetes-Operator-2020-English2Chinese/assets/60370988/16249333-86a8-4db1-b64d-617d35079c32)
+  
+### Child Resource Deletion  
+TBD  
+### Child Resource Naming  
+TBD  
+### Idempotency  
+TBD  
+### Operator Impact  
+TBD  
+## Running an Operator Locally  
+TBD  
+## Vsitors Site Example  
+TBD  
+## Summary  
+TBD
