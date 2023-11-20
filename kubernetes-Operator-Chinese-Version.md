@@ -455,7 +455,19 @@ TBD
 ### Operator Impact  
 TBD  
 ## Running an Operator Locally  
-TBD  
+Operator SDK提供了一种在K8集群之外运行Operator的方法。这种方法使开发者节省了创建Operator容器以及部署到K8集群的许多繁琐的步骤，加快了开发和测试的速度。虽然Operator进程运行在集群之外，但是K8也会将其视为与其他controller控制器一样的功能地位。  
+测试Operator的总体步骤如下：  
+> * 部署CRD。如果后期没有对CRD进行任何修改，那么只需要部署CRD一次即可。运行一下命令：  
+> > $kubectl apply -f deploy/crds/*_crd.yaml  
+> * 本地模式启动Operator。Operator SDK使用kubectl配置文件的授权文件去连接K8集群并挂载operator。运行的进程将以类似运行在K8上POD的效果执行其功能，并在标准的输出系统中写入相关的日志信息。  
+> > $ export OPERATOR_NAME=<operator-name>  
+> > $ operator-sdk up local --namespace default  
+> '--namespace'参数限制了Operator运行的scope范围。  
+> * 部署一个example resource资源。SDK会在创建CRD的同时，随之创建一个CR实例。它位于CRD的同级目录，也有类似的名称。  
+> 在部署CR之前，请修改必要的CR Spec字段，为自定义resource资源提供必要的配置和属性，之后用下列命令部署CR  
+> > $ kubectl apply -f deploy/crds/*_cr.yaml  
+> * 停止运行Operator进程。简单键入‘ctr + c’。一种安全的清理终结Operator进程的方式是通过K8的finalizer机制。父进程会按照依赖关系有条不紊的清理所有对象资源。  
+
 ## Vsitors Site Example  
 TBD  
 ## Summary  
