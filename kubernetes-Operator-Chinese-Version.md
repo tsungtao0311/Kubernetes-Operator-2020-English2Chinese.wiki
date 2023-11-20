@@ -469,6 +469,21 @@ Operator SDK提供了一种在K8集群之外运行Operator的方法。这种方�
 > * 停止运行Operator进程。简单键入‘ctr + c’。一种安全的清理终结Operator进程的方式是通过K8的finalizer机制。父进程会按照依赖关系有条不紊的清理所有对象资源。  
 
 ## Vsitors Site Example  
-TBD  
+Operator SDK会自动创建很多文件。需要修改的文件如下  
+**deploy/crds/**  
+> * example_v1_visitorsapp_crd.yaml  
+> > -- 这个文件包含了CRD  
+> * example_v1_visitorsapp.yaml  
+> > -- 这个文件定义了一个CR  
+**pkg/apis/example/v1/visitorsapp_types.go**  
+> * 这个文件包含了CR相关的一些参数信息，Spec和Status字段等，定义了对应的Go 对象与之对应。  
+**pkg/controller/visitorsapp/**  
+> * backend.go, frontend.go, mysql.go  
+> > -- 这个文件包含了部署Visitors Site需要用的必要信息。包含了Deployment和services。还有一些必要的按照CR改变已有resource资源的程序逻辑部分。  
+> * common.go  
+> > -- 包含了确保deployment和service正常运行的通用自动运维代码部分。  
+> * visitorsapp_controller.go  
+> > -- Operator SDK创建了这个文件，需要为特定应用Visitors Site-specific逻辑进行修改。Reconcile方法包含了大部分要被修改的部分内容，其通过调用Operator相关的流程代码来实现reconcile相关的功能。  
+
 ## Summary  
 TBD
